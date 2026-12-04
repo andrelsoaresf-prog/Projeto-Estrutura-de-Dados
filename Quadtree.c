@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include "Quadtree.h"
 
 typedef struct{
     int **matriz;
@@ -38,7 +39,7 @@ int Verifica_Homogeniedade(Submatriz s){
     return 1;
 }
 
-Quadtree* Criar_no(){
+Quadtree* Criar_No(){
     Quadtree *novo = (Quadtree *) malloc(sizeof(Quadtree));
     if( novo == NULL ){ return NULL; }
     novo->cor = -1;
@@ -54,12 +55,12 @@ Quadtree* Criar_Quadtree(int **matriz, int linha_inicio, int coluna_inicio, int 
     Submatriz s = Criar_Submatriz(matriz, linha_inicio, coluna_inicio, tamanho);
 
     if(Verifica_Homogeniedade(s)){
-        q = Criar_no();
+        q = Criar_No();
         q->cor = s.matriz[s.linha_inicio][s.coluna_inicio];
     }
     else{
         s.tamanho = s.tamanho / 2;
-        q = Criar_no();
+        q = Criar_No();
         if(q == NULL) { return NULL; }
         q->noroeste = Criar_Quadtree(s.matriz, s.linha_inicio, s.coluna_inicio, s.tamanho);
         q->nordeste = Criar_Quadtree(s.matriz, s.linha_inicio, s.coluna_inicio + s.tamanho, s.tamanho);
@@ -69,20 +70,20 @@ Quadtree* Criar_Quadtree(int **matriz, int linha_inicio, int coluna_inicio, int 
     return q;
 }
 
-int Contar_nos(Quadtree *q){
+int Contar_Nos(Quadtree *q){
     if(q == NULL) { return 0; }
     
-    return 1 + Contar_nos(q->nordeste) + Contar_nos(q->noroeste)
-     + Contar_nos(q->sudeste) + Contar_nos(q->sudoeste);
+    return 1 + Contar_Nos(q->nordeste) + Contar_Nos(q->noroeste)
+     + Contar_Nos(q->sudeste) + Contar_Nos(q->sudoeste);
 }
 
-int Contar_folhas(Quadtree *q){
+int Contar_Folhas(Quadtree *q){
     if(q == NULL) { return 0; }
     if(q->cor != -1) { return 1; }
 
 
-    return Contar_folhas(q->nordeste) + Contar_folhas(q->noroeste)
-        + Contar_folhas(q->sudeste) + Contar_folhas(q->sudoeste);
+    return Contar_Folhas(q->nordeste) + Contar_Folhas(q->noroeste)
+        + Contar_Folhas(q->sudeste) + Contar_Folhas(q->sudoeste);
 }
 
 void Liberar_Quadtree(Quadtree *q){
