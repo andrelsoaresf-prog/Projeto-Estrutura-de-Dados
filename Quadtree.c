@@ -15,3 +15,56 @@ typedef struct No{
     struct No *sudoeste;
     struct No *sudeste;
 } Quadtree;
+
+Submatriz Criar_Submatriz(int **matriz, int linha_inicio, int coluna_inicio, int tamanho){
+    Submatriz s;
+    s.coluna_inicio = coluna_inicio;
+    s.linha_inicio = linha_inicio;
+    s.matriz = matriz;
+    s.tamanho = tamanho;
+    return s;
+};
+
+int Verifica_Homogeniedade(Submatriz s){
+    if (s.matriz == NULL) { return 0; }
+
+    int cor_base = s.matriz[s.linha_inicio][s.coluna_inicio];
+
+    for(int i = s.linha_inicio; i < s.tamanho + s.linha_inicio; i++){
+        for(int j = s.coluna_inicio; j < s.tamanho + s.coluna_inicio; j++){
+            if(cor_base != s.matriz[i][j]) { return 0; }
+        }
+    }
+    return 1;
+}
+
+Quadtree* Criar_no(){
+    Quadtree *novo = (Quadtree *) malloc(sizeof(Quadtree));
+    if( novo == NULL ){ return NULL; }
+    novo->cor = -1;
+    novo->nordeste = NULL;
+    novo->noroeste = NULL;
+    novo->sudeste = NULL;
+    novo->sudoeste = NULL;
+    return novo;
+}
+
+Quadtree* Criar_Quadtree(int **matriz, int linha_inicio, int coluna_inicio, int tamanho){
+    Quadtree *q;
+    Submatriz s = Criar_Submatriz(matriz, linha_inicio, coluna_inicio, tamanho);
+
+    if(Verifica_Homogeniedade(s)){
+        q = Criar_no();
+        q->cor = s.matriz[s.linha_inicio][s.coluna_inicio];
+    }
+    else{
+        s.tamanho = s.tamanho / 2;
+        q = Criar_no();
+        if(q == NULL) { return NULL; }
+        q->noroeste = Criar_Quadtree(s.matriz, s.linha_inicio, s.coluna_inicio, s.tamanho);
+        q->nordeste = Criar_Quadtree(s.matriz, s.linha_inicio, s.coluna_inicio + s.tamanho, s.tamanho);
+        q->sudoeste = Criar_Quadtree(s.matriz, s.linha_inicio + s.tamanho, s.coluna_inicio, s.tamanho);
+        q->sudeste = Criar_Quadtree(s.matriz, s.linha_inicio + s.tamanho, s.coluna_inicio + s.tamanho, s.tamanho);
+    }
+    return q;
+}
