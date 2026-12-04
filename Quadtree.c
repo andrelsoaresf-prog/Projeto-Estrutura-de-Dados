@@ -68,3 +68,19 @@ Quadtree* Criar_Quadtree(int **matriz, int linha_inicio, int coluna_inicio, int 
     }
     return q;
 }
+
+int Contar_nos(Quadtree *q){
+    if(q == NULL) { return 0; }
+    
+    return 1 + Contar_nos(q->nordeste) + Contar_nos(q->noroeste)
+     + Contar_nos(q->sudeste) + Contar_nos(q->sudoeste);
+}
+
+int Contar_folhas(Quadtree *q){
+    if(q == NULL) { return 0; }
+    if(q->cor != -1) { return 1; }
+
+
+    return Contar_folhas(q->nordeste) + Contar_folhas(q->noroeste)
+        + Contar_folhas(q->sudeste) + Contar_folhas(q->sudoeste);
+}
