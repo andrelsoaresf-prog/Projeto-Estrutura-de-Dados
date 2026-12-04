@@ -84,3 +84,13 @@ int Contar_folhas(Quadtree *q){
     return Contar_folhas(q->nordeste) + Contar_folhas(q->noroeste)
         + Contar_folhas(q->sudeste) + Contar_folhas(q->sudoeste);
 }
+
+void Liberar_Quadtree(Quadtree *q){
+    if(q == NULL) { return; }
+
+    Liberar_Quadtree(q->nordeste);
+    Liberar_Quadtree(q->noroeste);
+    Liberar_Quadtree(q->sudeste);
+    Liberar_Quadtree(q->sudoeste);
+    free(q);
+}
