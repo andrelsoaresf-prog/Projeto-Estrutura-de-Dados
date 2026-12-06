@@ -95,3 +95,25 @@ void Liberar_Quadtree(Quadtree *q){
     Liberar_Quadtree(q->sudoeste);
     free(q);
 }
+
+int Reconstruir_Matriz(Quadtree *q, int **matriz, int linha_inicio, int coluna_inicio, int tamanho){
+    if(matriz == NULL || q == NULL) { return 0; }
+    Submatriz s = Criar_Submatriz(matriz, linha_inicio, coluna_inicio, tamanho);
+
+    if(q->cor != -1){
+        for(int i = s.linha_inicio; i < s.linha_inicio + s.tamanho; i++){
+            for(int j = s.coluna_inicio; j < s.coluna_inicio + s.tamanho; j++){
+                s.matriz[i][j] = q->cor;
+            }
+        }
+    }
+    else{
+        s.tamanho = s.tamanho / 2;
+        Reconstruir_Matriz(q->noroeste, s.matriz, s.linha_inicio, s.coluna_inicio, s.tamanho);
+        Reconstruir_Matriz(q->nordeste, s.matriz, s.linha_inicio, s.coluna_inicio + s.tamanho, s.tamanho);
+        Reconstruir_Matriz(q->sudoeste, s.matriz, s.linha_inicio + s.tamanho, s.coluna_inicio, s.tamanho);
+        Reconstruir_Matriz(q->sudeste, s.matriz, s.linha_inicio + s.tamanho, s.coluna_inicio + s.tamanho, s.tamanho);
+    }
+
+    return 1;
+}
