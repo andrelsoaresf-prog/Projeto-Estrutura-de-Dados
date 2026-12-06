@@ -25,6 +25,11 @@ void Imprimir_Matriz(int **matriz, int N) {
     }
 }
 
+size_t Memoria_Matriz(int **m, int N){
+    if(m == NULL) { return 0; }
+    return N*N*sizeof(int) + N*sizeof(int*);
+}
+
 int** Alocar_Matriz(int N) {
     int **m = malloc(N * sizeof(int *));
     if (m == NULL) {
@@ -86,6 +91,12 @@ int main() {
         printf("\n|Matriz Reconstruida|\n");
         Imprimir_Matriz(matriz_reconstruida, N);
     }
+
+    size_t tamanho_quadtree = Memoria_Quadtree(raiz, 0);
+    size_t tamanho_matriz = Memoria_Matriz(matriz, N);
+
+    printf("Memória ocupada pela Quadtree: %zu bytes\n", tamanho_quadtree);
+    printf("Memória ocupada pela Matriz: %zu bytes\n", tamanho_matriz);
 
     Liberar_Matriz(matriz, N);
     Liberar_Matriz(matriz_reconstruida, N);

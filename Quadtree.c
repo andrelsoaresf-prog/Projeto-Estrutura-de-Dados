@@ -117,3 +117,15 @@ int Reconstruir_Matriz(Quadtree *q, int **matriz, int linha_inicio, int coluna_i
 
     return 1;
 }
+
+
+size_t Memoria_Quadtree(Quadtree *q, int escolha){
+    if(escolha == 1){
+        if(q == NULL) { return 0; }
+
+        return sizeof(*q) + Memoria_Quadtree(q->nordeste, 1) + Memoria_Quadtree(q->noroeste, 1)
+            + Memoria_Quadtree(q->sudeste, 1) + Memoria_Quadtree(q->sudoeste, 1);
+    } else{
+        return Contar_Nos(q) * sizeof(Quadtree);
+    }
+}
