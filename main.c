@@ -25,9 +25,9 @@ void Imprimir_Matriz(int **matriz, int N) {
     }
 }
 
-size_t Memoria_Matriz(int **m, int N){
-    if(m == NULL) { return 0; }
-    return N*N*sizeof(int) + N*sizeof(int*);
+size_t Memoria_Matriz(int **m, int N) {
+    if (m == NULL) { return 0; }
+    return (N * N * sizeof(int)) + (N * sizeof(int *));
 }
 
 int** Alocar_Matriz(int N) {
@@ -74,7 +74,11 @@ int main() {
     printf("Digite os valores da matriz (%dx%d com 0 e 1):\n", N, N);
     for (int i = 0; i < N; i++) {
         for (int j = 0; j < N; j++) {
-            scanf("%d", &matriz[i][j]);
+            if (scanf("%d", &matriz[i][j]) != 1 || (matriz[i][j] != 0 && matriz[i][j] != 1)) {
+                printf("Erro: a matriz deve conter apenas 0 ou 1.\n");
+                Liberar_Matriz(matriz, N);
+                return 1;
+            }
         }
     }
 
@@ -92,11 +96,11 @@ int main() {
         Imprimir_Matriz(matriz_reconstruida, N);
     }
 
-    size_t tamanho_quadtree = Memoria_Quadtree(raiz, 0);
+    size_t tamanho_quadtree = Memoria_Quadtree(raiz);
     size_t tamanho_matriz = Memoria_Matriz(matriz, N);
 
-    printf("Memória ocupada pela Quadtree: %zu bytes\n", tamanho_quadtree);
-    printf("Memória ocupada pela Matriz: %zu bytes\n", tamanho_matriz);
+    printf("Memoria ocupada pela Quadtree: %zu bytes\n", tamanho_quadtree);
+    printf("Memoria ocupada pela Matriz: %zu bytes\n", tamanho_matriz);
 
     Liberar_Matriz(matriz, N);
     Liberar_Matriz(matriz_reconstruida, N);
